@@ -334,6 +334,11 @@ def main() -> int:
           f"{winner.protein_claim_g}g (rounded down).")
 
     check(winner)
+    # Final pre-write guard: re-verify the exact string about to be
+    # written (no edge whitespace, still one line within the cap).
+    assert winner.line == winner.line.strip(), "entry has edge whitespace"
+    assert "\n" not in winner.line and 1 <= len(winner.line) <= 180, (
+        f"entry must be one line of 1-180 chars, got {len(winner.line)}")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, "entry.txt")
